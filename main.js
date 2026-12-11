@@ -348,6 +348,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const specialtyPanels = document.querySelectorAll('[data-specialty-panel]');
     const specialtyControls = document.querySelectorAll('[data-specialty]');
     const specialtySwitch = document.querySelector('.specialty-switch');
+    const specialtyContent = document.querySelectorAll('[data-specialty-content]');
     specialtyPanels.forEach(panel => panel.querySelectorAll('video').forEach(video => {
         video.addEventListener('play', () => {
             if (panel.hidden || reducedMotion) video.pause();
@@ -368,6 +369,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 else video.play().catch(() => {});
             });
         });
+        specialtyContent.forEach(content => {
+            content.hidden = content.dataset.specialtyContent !== name;
+            if (content.hidden) content.querySelectorAll('video').forEach(video => video.pause());
+        });
+        document.querySelectorAll('[data-dental-navigation]').forEach(link => { link.hidden = name !== 'dental'; });
+        const teamNavigation = document.querySelector('[data-team-navigation]');
+        if (teamNavigation) {
+            teamNavigation.textContent = name === 'optica' ? 'TU OPTÓMETRA' : 'NUESTRO EQUIPO';
+            teamNavigation.setAttribute('href', name === 'optica' ? '#optometra' : '#equipo');
+        }
         specialtyControls.forEach(control => {
             const active = control.dataset.specialty === name;
             if (control.tagName === 'BUTTON') control.setAttribute('aria-pressed', String(active));
@@ -384,10 +395,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
     function restoreSpecialtyFromHash() {
         const hash = location.hash;
-        if (['#servicios', '#ortodoncia', '#implantes', '#cirugia-bucal'].includes(hash)) {
+        if (['#servicios', '#ortodoncia', '#implantes', '#cirugia-bucal', '#equipo', '#testimonios'].includes(hash)) {
             selectSpecialty('dental', false);
             document.querySelector(hash)?.scrollIntoView({ block: 'start' });
-        } else if (hash === '#optica') selectSpecialty('optica');
+        } else if (['#optica', '#optometra'].includes(hash)) {
+            selectSpecialty('optica', hash === '#optica');
+            if (hash === '#optometra') document.querySelector(hash)?.scrollIntoView({ block: 'start' });
+        }
     }
     window.addEventListener('hashchange', restoreSpecialtyFromHash);
     restoreSpecialtyFromHash();

@@ -23,8 +23,8 @@
             <a href="#inicio" class="nav-link active">INICIO</a>
             <a href="#servicios" class="nav-link" data-specialty="dental">DENTAL</a>
             <a href="#optica" class="nav-link" data-specialty="optica">ÓPTICA</a>
-            <a href="#equipo" class="nav-link">NUESTRO EQUIPO</a>
-            <a href="#testimonios" class="nav-link">TESTIMONIOS</a>
+            <a href="#equipo" class="nav-link" data-team-navigation>NUESTRO EQUIPO</a>
+            <a href="#testimonios" class="nav-link" data-dental-navigation>TESTIMONIOS</a>
             <a href="#ubicacion" class="nav-link">UBICACIÓN</a>
         </nav>
         <a href="contacto.html" class="btn btn-outline" id="btn-agenda">
@@ -518,7 +518,7 @@
                 </a>
             </div>
         </div>
-        <article class="optometrist-profile" aria-labelledby="optometrist-name">
+        <article id="optometra" class="optometrist-profile" aria-labelledby="optometrist-name">
             <figure class="optometrist-portrait">
                 <img src="assets/equipo/juan-carlos-zurita-retrato-negro.jpg" alt="Juan Carlos Zurita, optómetra a cargo de Vitalife 360 Óptica" loading="lazy" width="1050" height="1400">
                 <figcaption><strong>17+</strong><span>años al cuidado<br>de tu salud visual</span></figcaption>
@@ -540,7 +540,7 @@
     </section>
 
     <!-- Sección Nuestro Equipo (Diseño de Lujo Editorial - Enfoque Clínico Anónimo por Seguridad) -->
-    <section class="team-section animate-on-scroll" id="equipo" style="border-top: 1px solid #111; position: relative;">
+    <section class="team-section animate-on-scroll" id="equipo" data-specialty-content="dental" hidden style="border-top: 1px solid #111; position: relative;">
         <!-- Video de fondo: Pintura blanca fluyendo desde los lados y formando la muela en el centro -->
         <div class="team-video-wrapper">
             <video class="team-bg-video" muted loop playsinline preload="metadata" poster="team-transition-poster.jpg">
@@ -622,7 +622,7 @@
     </section>
 
     <!-- Sección Testimonios (Estilo Redes Sociales / Experiencias Reales) -->
-    <section class="testimonials-section" id="testimonios" style="border-top: 1px solid #111; padding: 100px 8% 80px 8%; position: relative; overflow: hidden;">
+    <section class="testimonials-section" id="testimonios" data-specialty-content="dental" hidden style="border-top: 1px solid #111; padding: 100px 8% 80px 8%; position: relative; overflow: hidden;">
         <!-- Video de Fondo Sincronizado -->
         <div class="testimonials-video-bg-wrapper">
             <video class="testimonials-video-bg" loop muted playsinline preload="metadata" poster="video-testimonio-poster.jpg" aria-label="Manos con guantes y pincel en una transición de pintura">
@@ -852,7 +852,7 @@
         </div>
 
         <!-- Galería Bento del Consultorio (Lujo Dental Studio - Estructura parecida a Nuestro Equipo) -->
-        <div class="studio-grid animate-on-scroll" style="transition-delay: 0.1s;">
+        <div class="studio-grid animate-on-scroll" data-specialty-content="dental" hidden style="transition-delay: 0.1s;">
             <!-- Card 1: Elegancia -->
             <div class="studio-card">
                 <div class="studio-img-wrapper">
@@ -916,7 +916,7 @@
     </section>
 
     <footer class="footer">
-        <p>&copy; 2026 Vitalife 360 Dental Studio. Todos los derechos reservados.</p>
+        <p>&copy; 2026 Vitalife 360. Todos los derechos reservados.</p>
     </footer>
     <!-- Filtro SVG para simular el comportamiento de gota líquida de pintura (Gooey Filter) -->
     <svg xmlns="http://www.w3.org/2000/svg" version="1.1" style="display:none;">
