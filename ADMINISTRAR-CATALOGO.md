@@ -6,7 +6,7 @@ El panel permite editar precio del armazón en USD, ancho de lente, puente, larg
 
 ## Activación inicial por el propietario
 
-1. Abrir `/catalogo-optica/admin/activar.html` y elegir una contraseña de al menos 14 caracteres. Se deriva una configuración PBKDF2 en el navegador; la contraseña no sale de esa pantalla.
+1. Abrir `/catalogo-optica/admin/activar.html` y elegir una contraseña de al menos 12 caracteres. Se deriva una configuración PBKDF2 en el navegador; la contraseña no sale de esa pantalla.
 2. Copiar la configuración generada. En el proyecto Netlify `vitalife360dentalweb`, ir a Project configuration → Environment variables → Add a variable → Import from a .env file.
 3. Pegar esa configuración y activar el ámbito Functions (o All scopes), contexto Production. Importar sin borrar otras variables.
 4. Volver a desplegar desde Deploys → Trigger deploy. Entrar al panel con la contraseña elegida.

@@ -18,8 +18,8 @@ async function hidden(prompt) {
     process.stdin.on('keypress', keypress);
   });
 }
-const first = await hidden('Nueva contraseña privada (mínimo 14 caracteres; no se mostrará): ');
+const first = await hidden('Nueva contraseña privada (mínimo 12 caracteres; no se mostrará): ');
 const second = await hidden('Repite la contraseña: ');
-if (first.length < 14 || first !== second) throw new Error('La contraseña debe coincidir y tener al menos 14 caracteres.');
+if (first.length < 12 || first !== second) throw new Error('La contraseña debe coincidir y tener al menos 12 caracteres.');
 await writeFile('.env.admin-activation', `VITALIFE_ADMIN_PASSWORD_HASH='${hashPassword(first)}'\n`, { mode: 0o600 });
 console.log('Preparado .env.admin-activation para importar en Netlify. La contraseña no se ha guardado en texto. No compartas este archivo ni lo subas a GitHub.');

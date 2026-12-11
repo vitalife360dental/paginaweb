@@ -6,7 +6,7 @@ const hex = data => [...new Uint8Array(data)].map(x => x.toString(16).padStart(2
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const password = document.getElementById('new-password').value;
-  if (password.length < 14 || password !== document.getElementById('repeat-password').value) { status.textContent = 'Las contraseñas deben coincidir y tener al menos 14 caracteres.'; return; }
+  if (password.length < 12 || password !== document.getElementById('repeat-password').value) { status.textContent = 'Las contraseñas deben coincidir y tener al menos 12 caracteres.'; return; }
   const button = document.getElementById('prepare');button.disabled = true;status.textContent = 'Preparando tu acceso privado…';
   try {
     const salt = crypto.getRandomValues(new Uint8Array(16));
