@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ACELERACIÓN GLOBAL DE VIDEOS (1.5x)
     const accelerateAllVideos = () => {
         document.querySelectorAll('video').forEach(video => {
-            video.playbackRate = 1.5;
+            video.playbackRate = video.classList.contains('tooth-video') ? 0.8 : video.classList.contains('paint-bridge-video') || video.classList.contains('specialty-paint-video') ? 1 : 1.5;
         });
     };
     accelerateAllVideos();
@@ -13,6 +13,49 @@ document.addEventListener('DOMContentLoaded', () => {
     const heroRight = document.querySelector('.hero-right');
     const videoContainer = document.querySelector('.video-container');
     const toothVideo = document.querySelector('.tooth-video');
+    const paintBridge = document.querySelector('.paint-bridge');
+    const bridgeVideo = document.querySelector('.paint-bridge-video');
+    const heroSection = document.getElementById('inicio');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const smoothstep = (start, end, value) => {
+        const t = Math.min(Math.max((value - start) / (end - start), 0), 1);
+        return t * t * (3 - 2 * t);
+    };
+    // La portada se repite a velocidad suave; se pausa fuera de pantalla o con movimiento reducido.
+    if (toothVideo && reducedMotion) {
+        toothVideo.autoplay = false;
+        toothVideo.pause();
+    }
+    // Solicitar reproducción inline y silenciosa; Safari puede exigir un gesto con ahorro de batería.
+    let heroPlayPending = false;
+    function startHeroVideo() {
+        if (!toothVideo || reducedMotion || document.hidden || !toothVideo.paused) return;
+        const rect = heroSection?.getBoundingClientRect();
+        if (rect && (rect.bottom <= 0 || rect.top >= innerHeight)) return;
+        if (heroPlayPending) return;
+        toothVideo.muted = true;
+        toothVideo.defaultMuted = true;
+        toothVideo.playsInline = true;
+        toothVideo.controls = false;
+        heroPlayPending = true;
+        toothVideo.play().catch(() => {
+            // Mantener el póster; el próximo toque vuelve a solicitar reproducción.
+        }).finally(() => { heroPlayPending = false; });
+    }
+    if (toothVideo && !reducedMotion) {
+        toothVideo.muted = true;
+        toothVideo.defaultMuted = true;
+        toothVideo.playsInline = true;
+        toothVideo.controls = false;
+        toothVideo.setAttribute('webkit-playsinline', '');
+        toothVideo.addEventListener('loadeddata', startHeroVideo);
+        toothVideo.addEventListener('canplay', startHeroVideo);
+        window.addEventListener('pageshow', startHeroVideo);
+        ['touchend', 'pointerup', 'keydown'].forEach(eventName => {
+            document.addEventListener(eventName, startHeroVideo, { passive: true, capture: true });
+        });
+        startHeroVideo();
+    }
     const glowBg = document.querySelector('.glow-bg');
     const secondVideoWrapper = document.querySelector('.second-video-wrapper');
     const thirdVideoWrapper = document.querySelector('.third-video-wrapper');
@@ -77,43 +120,25 @@ document.addEventListener('DOMContentLoaded', () => {
         // Progress of scroll in the first viewport (0 to 1)
         const progress = Math.min(Math.max(scrollY / vh, 0), 1);
 
-        // 1. Phased Animation: Centered Zoom, Exit Left, Re-enter Small Left
+        // La escena completa se desvanece sobre las gotas de la siguiente sección.
+        const heroTravel = heroSection ? Math.max(0, -heroSection.getBoundingClientRect().top) : scrollY;
+        const handoff = heroTravel / vh;
+        const sceneExit = smoothstep(0.18, 0.92, handoff);
         if (videoContainer && toothVideo) {
-            if (progress < 1) {
-                videoContainer.style.display = 'flex';
-                let left, top, scale, opacity;
-
-                if (progress < 0.35) {
-                    // FASE 1 (0% a 35% scroll): Zoom centrado para ver el salpicado en 3D de la muela
-                    const t = progress / 0.35; // t de 0 a 1
-                    left = 50;
-                    top = 50;
-                    scale = 1.0 + (t * 0.45); // Crece de 1.0x a 1.45x manteniéndose en el centro
-                    opacity = 0.95;
-                } else if (progress >= 0.35 && progress < 0.65) {
-                    // FASE 2 (35% a 65% scroll): Se desplaza completamente a la izquierda fuera de la pantalla
-                    const t = (progress - 0.35) / 0.30; // t de 0 a 1
-                    left = 50 - (t * 100);     // Va de 50% a -50% (totalmente fuera de la pantalla)
-                    top = 50 - (t * 2);        // Movimiento vertical mínimo
-                    scale = 1.45 - (t * 0.4);  // Encoge un poco (1.45x a 1.05x)
-                    opacity = 0.95 - (t * 0.95); // Se desvanece por completo a 0
-                } else {
-                    // FASE 3: El primer video permanece oculto (opacidad 0) ya que entra el segundo video en la sección 2
-                    const t = (progress - 0.65) / 0.35;
-                    left = -50 + (t * 78);
-                    top = 48 + (t * 12);
-                    scale = 0.45 + (t * 0.2);
-                    opacity = 0; // Se oculta para dar paso al video de la segunda sección
-                }
-
-                videoContainer.style.left = `${left}%`;
-                videoContainer.style.top = `${top}%`;
-                videoContainer.style.transform = `translate(-50%, -50%) scale(${scale})`;
-                toothVideo.style.opacity = opacity;
-            } else {
-                // Ocultar primer video cuando se pasa de la primera sección
-                videoContainer.style.display = 'none';
-            }
+            videoContainer.style.visibility = handoff >= 1.08 ? 'hidden' : 'visible';
+            videoContainer.style.transform = `translate(-50%, -50%) scale(${reducedMotion ? 1 : 1 + sceneExit * 0.025})`;
+            videoContainer.style.opacity = 1 - sceneExit;
+            if (handoff >= 1.08) toothVideo.pause();
+            else startHeroVideo();
+        }
+        if (paintBridge && bridgeVideo) {
+            const bridgeOpacity = smoothstep(0.12, 0.52, handoff) * (1 - smoothstep(0.72, 1.12, handoff));
+            paintBridge.style.opacity = bridgeOpacity * 0.7;
+            paintBridge.style.visibility = bridgeOpacity > 0 ? 'visible' : 'hidden';
+            paintBridge.style.transform = `translateY(${-smoothstep(0.12, 1.12, handoff) * (reducedMotion ? 0 : 45)}px)`;
+            if (bridgeOpacity > 0 && !reducedMotion) {
+                if (bridgeVideo.paused) bridgeVideo.play().catch(() => {});
+            } else bridgeVideo.pause();
         }
 
         // 2. Slide and fade out left/right columns in Hero
@@ -131,61 +156,19 @@ document.addEventListener('DOMContentLoaded', () => {
             heroRight.style.opacity = Math.max(opacity, 0);
         }
 
-        // 3. Radial Glow expansion and journey along with the video
+        // El resplandor acompaña la salida sin desplazamientos laterales.
         if (glowBg) {
-            if (progress < 1) {
-                glowBg.style.display = 'block';
-                let left, top, scale, opacity;
-
-                if (progress < 0.35) {
-                    const t = progress / 0.35;
-                    left = 50;
-                    top = 50;
-                    scale = 1.0 + (t * 0.2);
-                    opacity = 0.45;
-                } else if (progress >= 0.35 && progress < 0.65) {
-                    const t = (progress - 0.35) / 0.30;
-                    left = 50 - (t * 100);
-                    top = 50 - (t * 2);
-                    scale = 1.2 - (t * 0.5);
-                    opacity = 0.45 * (1 - t);
-                } else {
-                    const t = (progress - 0.65) / 0.35;
-                    left = -50 + (t * 78);
-                    top = 48 + (t * 12);
-                    scale = 0.5 + (t * 0.25);
-                    opacity = t * 0.35; // Resplandor turquesa suave acompañante
-                }
-
-                glowBg.style.left = `${left}%`;
-                glowBg.style.top = `${top}%`;
-                glowBg.style.transform = `translate(-50%, -50%) scale(${scale})`;
-                glowBg.style.opacity = opacity;
-            } else {
-                const extraScroll = scrollY - vh;
-                const top = 60 - (extraScroll / vh * 80);
-                const opacity = Math.max(0.35 - (extraScroll / (vh * 0.4)), 0);
-
-                if (opacity <= 0) {
-                    glowBg.style.display = 'none';
-                } else {
-                    glowBg.style.display = 'block';
-                    glowBg.style.left = '28%';
-                    glowBg.style.top = `${top}%`;
-                    glowBg.style.transform = 'translate(-50%, -50%) scale(0.75)';
-                    glowBg.style.opacity = opacity;
-                }
-            }
+            glowBg.style.opacity = 0.3 * (1 - sceneExit);
+            glowBg.style.visibility = handoff >= 1.08 ? 'hidden' : 'visible';
         }
 
-        // 4. Animación del segundo video (gotas de fondo) dirigida por scroll (sin aparecer de lados, centrado en el fondo)
+        // Gotas de la segunda sección: entrada temprana y escala estable durante el enlace.
         if (secondVideoWrapper) {
             const progress2 = getSectionScrollProgress(smileSection);
-            const scale = 0.8 + (progress2 * 0.4); // Zoom suave de 0.8x a 1.2x
-            const opacity = progress2 * 0.95;      // Aparece progresivamente con el scroll
-
+            const entrance = smoothstep(0.08, 0.72, handoff);
+            const scale = reducedMotion ? 1 : 1 + progress2 * 0.035;
             secondVideoWrapper.style.transform = `translate(-50%, -50%) scale(${scale})`;
-            secondVideoWrapper.style.opacity = opacity;
+            secondVideoWrapper.style.opacity = entrance * 0.95;
         }
 
         // 5. Animación del tercer video (gotas horizontales) de Ortodoncia dirigida por scroll
@@ -361,10 +344,114 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // Las dos especialidades comparten portada y se exploran con el mismo selector.
+    const specialtyPanels = document.querySelectorAll('[data-specialty-panel]');
+    const specialtyControls = document.querySelectorAll('[data-specialty]');
+    const specialtySwitch = document.querySelector('.specialty-switch');
+    specialtyPanels.forEach(panel => panel.querySelectorAll('video').forEach(video => {
+        video.addEventListener('play', () => {
+            if (panel.hidden || reducedMotion) video.pause();
+        });
+        if (panel.hidden || reducedMotion) video.pause();
+    }));
+    if (reducedMotion) document.querySelectorAll('.specialty-paint-video').forEach(video => {
+        video.autoplay = false;
+        video.pause();
+    });
+    function selectSpecialty(name, scroll = true) {
+        const selected = document.querySelector(`[data-specialty-panel="${name}"]`);
+        if (!selected) return;
+        specialtyPanels.forEach(panel => {
+            panel.hidden = panel !== selected;
+            panel.querySelectorAll('video').forEach(video => {
+                if (panel.hidden || reducedMotion) video.pause();
+                else video.play().catch(() => {});
+            });
+        });
+        specialtyControls.forEach(control => {
+            const active = control.dataset.specialty === name;
+            if (control.tagName === 'BUTTON') control.setAttribute('aria-pressed', String(active));
+            control.classList.toggle('specialty-selected', active);
+        });
+        if (specialtySwitch) specialtySwitch.hidden = false;
+        updateScrollAnimations();
+        if (scroll) selected.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'start' });
+    }
+    specialtyControls.forEach(control => control.addEventListener('click', event => {
+        event.preventDefault();
+        selectSpecialty(control.dataset.specialty);
+        history.replaceState(null, '', control.dataset.specialty === 'dental' ? '#servicios' : '#optica');
+    }));
+    function restoreSpecialtyFromHash() {
+        const hash = location.hash;
+        if (['#servicios', '#ortodoncia', '#implantes', '#cirugia-bucal'].includes(hash)) {
+            selectSpecialty('dental', false);
+            document.querySelector(hash)?.scrollIntoView({ block: 'start' });
+        } else if (hash === '#optica') selectSpecialty('optica');
+    }
+    window.addEventListener('hashchange', restoreSpecialtyFromHash);
+    restoreSpecialtyFromHash();
+
+    // Menú de navegación móvil: desplegable, teclado y cierre al elegir un destino.
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mainNavigation = document.querySelector('#main-navigation');
+    function closeMenu(returnFocus = false) {
+        if (!menuToggle || !mainNavigation) return;
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Abrir menú');
+        mainNavigation.classList.remove('is-open');
+        if (returnFocus) menuToggle.focus();
+    }
+    menuToggle?.addEventListener('click', () => {
+        const open = menuToggle.getAttribute('aria-expanded') !== 'true';
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+        mainNavigation?.classList.toggle('is-open', open);
+    });
+    mainNavigation?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(true); });
+    document.addEventListener('click', event => {
+        if (!event.target.closest('.header')) closeMenu();
+    });
+    window.matchMedia('(max-width: 1024px)').addEventListener('change', () => closeMenu());
+
+    // Los videos de contenido solo se reproducen cerca de la pantalla.
+    // Portada, puente, equipo y testimonios conservan sus controles de transición.
+    const managedVideos = [...document.querySelectorAll('video')].filter(video =>
+        !video.matches('.tooth-video, .paint-bridge-video, .team-bg-video, .testimonials-video-bg'));
+    const visibleVideos = new Set();
+    const canPlayVideo = video => !document.hidden && !reducedMotion && !video.closest('[hidden]');
+    const mediaObserver = new IntersectionObserver(entries => {
+        entries.forEach(({ target: video, isIntersecting }) => {
+            if (isIntersecting) visibleVideos.add(video);
+            else visibleVideos.delete(video);
+            if (isIntersecting && canPlayVideo(video)) video.play().catch(() => {});
+            else video.pause();
+        });
+    }, { rootMargin: '100px 0px', threshold: 0.01 });
+    managedVideos.forEach(video => {
+        video.autoplay = false;
+        video.preload = 'metadata';
+        video.pause();
+        video.addEventListener('play', () => {
+            if (!visibleVideos.has(video) || !canPlayVideo(video)) video.pause();
+        });
+        mediaObserver.observe(video);
+    });
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) document.querySelectorAll('video').forEach(video => video.pause());
+        else {
+            visibleVideos.forEach(video => { if (canPlayVideo(video)) video.play().catch(() => {}); });
+            updateScrollAnimations();
+        }
+    });
+
     // Bind scroll handler
     window.addEventListener('scroll', () => {
         requestAnimationFrame(updateScrollAnimations);
     });
+
+    window.addEventListener('resize', () => requestAnimationFrame(updateScrollAnimations));
 
     // Run once at start to position correctly if page is reloaded scrolled down
     updateScrollAnimations();
@@ -383,6 +470,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 // Si entra la sección de equipo, sincronizar la colisión del video y el sacudón
                 if (entry.target.classList.contains('team-section')) {
+                    if (window.matchMedia('(max-width: 768px)').matches) return;
                     const teamGrid = entry.target.querySelector('.team-grid');
                     const teamBgVideo = entry.target.querySelector('.team-bg-video');
                     
@@ -390,7 +478,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (teamBgVideo) {
                         teamBgVideo.currentTime = 0;
                         teamBgVideo.playbackRate = 1.5; // Asegurar velocidad 1.5x
-                        teamBgVideo.play();
+                        teamBgVideo.play().catch(() => {});
                     }
                     
                     // Limpiar timeouts previos por seguridad
@@ -419,6 +507,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 // Si sale de pantalla la sección de equipo, reiniciamos el estado para que pueda volver a animarse al volver
                 if (entry.target.classList.contains('team-section')) {
+                    if (window.matchMedia('(max-width: 768px)').matches) return;
                     entry.target.classList.remove('visible');
                     const teamGrid = entry.target.querySelector('.team-grid');
                     if (teamGrid) {
@@ -440,6 +529,69 @@ document.addEventListener('DOMContentLoaded', () => {
         elementObserver.observe(el);
     });
 
+    // En celular, la colisión se presenta completa antes de revelar las tarjetas del equipo.
+    const mobileTeam = document.querySelector('#equipo');
+    const teamFilm = mobileTeam?.querySelector('.team-bg-video');
+    const teamHeader = mobileTeam?.querySelector('.team-header');
+    const teamMobileQuery = window.matchMedia('(max-width: 768px)');
+    if (mobileTeam && teamFilm && teamHeader) {
+        let teamStarted = false;
+        let teamFinished = false;
+        const teamTimers = [];
+        const teamFlash = document.createElement('div');
+        teamFlash.className = 'team-mobile-flash';
+        teamFlash.setAttribute('aria-hidden', 'true');
+        mobileTeam.appendChild(teamFlash);
+        const skipTeam = document.createElement('button');
+        skipTeam.type = 'button';
+        skipTeam.className = 'team-skip';
+        skipTeam.textContent = 'Ver equipo';
+        mobileTeam.appendChild(skipTeam);
+        function finishTeam() {
+            if (teamFinished) return;
+            teamFinished = true;
+            teamTimers.forEach(clearTimeout);
+            mobileTeam.classList.add('team-mobile-whiteout');
+            teamTimers.push(setTimeout(() => {
+                mobileTeam.classList.add('team-mobile-ready');
+                mobileTeam.classList.remove('team-mobile-entering');
+                teamFilm.pause();
+            }, 550));
+            teamTimers.push(setTimeout(() => {
+                mobileTeam.classList.remove('team-mobile-whiteout');
+                mobileTeam.classList.add('team-mobile-finished');
+            }, 800));
+        }
+        skipTeam.addEventListener('click', finishTeam);
+        teamFilm.addEventListener('timeupdate', () => {
+            if (teamMobileQuery.matches && teamStarted && teamFilm.currentTime >= 5) finishTeam();
+        });
+        const teamEntryObserver = new IntersectionObserver(entries => {
+            if (!teamMobileQuery.matches || teamStarted || !entries[0].isIntersecting) return;
+            teamStarted = true;
+            if (reducedMotion) {
+                teamFinished = true;
+                mobileTeam.classList.add('team-mobile-ready', 'team-mobile-finished');
+                teamFilm.pause();
+                return;
+            }
+            mobileTeam.classList.add('team-mobile-entering');
+            teamFilm.currentTime = 0;
+            teamFilm.playbackRate = 1;
+            teamFilm.play().catch(finishTeam);
+            teamTimers.push(setTimeout(finishTeam, 7000));
+        }, { threshold: 0.1, rootMargin: '0px 0px -15% 0px' });
+        teamEntryObserver.observe(teamHeader);
+        teamMobileQuery.addEventListener('change', () => {
+            teamTimers.forEach(clearTimeout);
+            teamStarted = true;
+            teamFinished = true;
+            mobileTeam.classList.remove('team-mobile-entering', 'team-mobile-whiteout');
+            mobileTeam.classList.add('team-mobile-ready', 'team-mobile-finished');
+            teamFilm.pause();
+        });
+    }
+
     // ==========================================
     // Control Sincronizado de Video de Testimonios
     // ==========================================
@@ -448,6 +600,37 @@ document.addEventListener('DOMContentLoaded', () => {
         const testVideo = testimoniosSection.querySelector('.testimonials-video-bg');
         let transitionTriggered = false;
         let fallbackTimeout = null;
+        let mobileFinished = false;
+        const revealTimers = [];
+        const mobileGloves = window.matchMedia('(max-width: 768px)');
+        const skipGloves = document.createElement('button');
+        skipGloves.type = 'button';
+        skipGloves.className = 'gloves-skip';
+        skipGloves.textContent = 'Ver fotos';
+        testimoniosSection.appendChild(skipGloves);
+        const playGloves = document.createElement('button');
+        playGloves.type = 'button';
+        playGloves.className = 'gloves-play';
+        playGloves.textContent = 'Reproducir animación';
+        testimoniosSection.appendChild(playGloves);
+        function playGlovesVideo() {
+            if (!testVideo || !testimoniosSection.classList.contains('gloves-entering') || mobileFinished) return;
+            testVideo.muted = true;
+            testVideo.defaultMuted = true;
+            testVideo.playsInline = true;
+            testVideo.play().catch(() => {
+                if (!mobileFinished) testimoniosSection.classList.add('gloves-needs-play');
+            });
+        }
+        playGloves.addEventListener('click', playGlovesVideo);
+        document.addEventListener('touchend', playGlovesVideo, { passive: true });
+        if (testVideo) {
+            testVideo.addEventListener('playing', () => testimoniosSection.classList.remove('gloves-needs-play'));
+            testVideo.addEventListener('waiting', () => {
+                if (mobileGloves.matches && !mobileFinished) testimoniosSection.classList.add('gloves-needs-play');
+            });
+        }
+
 
         // SEGUNDOS CLAVE: Ajustar si el momento de estampar la pantalla varía
         const REVEAL_TIME_SECONDS = 6.2; 
@@ -463,6 +646,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 fallbackTimeout = null;
             }
 
+            if (mobileGloves.matches) {
+                mobileFinished = true;
+                testimoniosSection.classList.add('gloves-whiteout');
+                // La pintura cubre primero todo el viewport; las fotos aparecen debajo.
+                revealTimers.push(setTimeout(() => {
+                    testimoniosSection.classList.add('reveal-active');
+                    testimoniosSection.classList.remove('gloves-entering', 'gloves-needs-play');
+                    testVideo?.pause();
+                }, 650));
+                revealTimers.push(setTimeout(() => {
+                    testimoniosSection.classList.remove('gloves-whiteout');
+                    testimoniosSection.classList.add('gloves-finished');
+                }, 950));
+                return;
+            }
+
             // 1. Iniciar la expansión del destello de la mancha de pintura blanca
             testimoniosSection.classList.add('paint-flash');
             
@@ -472,28 +671,35 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 200); // Reducido a 200ms para acelerar la entrada tras el destello
         };
 
+        skipGloves.addEventListener('click', triggerTransition);
+
         const testObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
+                    if (mobileGloves.matches && (mobileFinished || reducedMotion)) {
+                        testimoniosSection.classList.add('reveal-active', 'gloves-finished');
+                        return;
+                    }
                     transitionTriggered = false;
-                    
-                    // Failsafe / Plan de Respaldo: Si el video no se reproduce o el navegador bloquea la acción,
-                    // forzamos la revelación de los testimonios automáticamente a los 4.2 segundos (ajustado por 1.5x).
-                    fallbackTimeout = setTimeout(() => {
-                        console.log("Failsafe: Activando transición de testimonios por temporizador de respaldo.");
-                        triggerTransition();
-                    }, 4200);
+                    if (mobileGloves.matches) testimoniosSection.classList.add('gloves-entering');
+
+                    // En móvil no avanzar por reloj: esperar al progreso real del video.
+                    if (!mobileGloves.matches) fallbackTimeout = setTimeout(triggerTransition, 4200);
 
                     if (testVideo) {
                         testVideo.currentTime = 0;
-                        testVideo.playbackRate = 1.5; // Asegurar velocidad 1.5x
+                        testVideo.muted = true;
+                        testVideo.defaultMuted = true;
+                        testVideo.playsInline = true;
+                        testVideo.playbackRate = window.matchMedia('(max-width: 768px)').matches ? 1 : 1.5;
                         const playPromise = testVideo.play();
                         if (playPromise !== undefined) {
                             playPromise.catch(err => {
                                 console.warn("La reproducción automática del video fue bloqueada por el navegador:", err);
                                 // Si se bloquea la reproducción de inmediato, disparamos la transición antes
                                 clearTimeout(fallbackTimeout);
-                                fallbackTimeout = setTimeout(triggerTransition, 1500);
+                                if (mobileGloves.matches) testimoniosSection.classList.add('gloves-needs-play');
+                                else fallbackTimeout = setTimeout(triggerTransition, 1500);
                             });
                         }
                     }
@@ -506,7 +712,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         clearTimeout(fallbackTimeout);
                         fallbackTimeout = null;
                     }
-                    testimoniosSection.classList.remove('paint-flash', 'reveal-active');
+                    revealTimers.forEach(clearTimeout);
+                    revealTimers.length = 0;
+                    testimoniosSection.classList.remove('paint-flash', 'gloves-entering', 'gloves-whiteout', 'gloves-needs-play');
+                    if (mobileGloves.matches && mobileFinished) testimoniosSection.classList.add('reveal-active', 'gloves-finished');
+                    else testimoniosSection.classList.remove('reveal-active');
                     transitionTriggered = false;
                 }
             });
@@ -517,10 +727,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         testObserver.observe(testimoniosSection);
 
+        mobileGloves.addEventListener('change', () => {
+            revealTimers.forEach(clearTimeout);
+            revealTimers.length = 0;
+            clearTimeout(fallbackTimeout);
+            testimoniosSection.classList.remove('gloves-entering', 'gloves-whiteout');
+            testimoniosSection.classList.add('reveal-active', 'gloves-finished');
+            mobileFinished = true;
+            testVideo?.pause();
+        });
+
         if (testVideo) {
             testVideo.addEventListener('timeupdate', () => {
                 // Dispara cuando el video llega al segundo de la mancha de pintura
-                if (testVideo.currentTime >= REVEAL_TIME_SECONDS) {
+                if (testVideo.currentTime >= (mobileGloves.matches ? 7.6 : REVEAL_TIME_SECONDS)) {
                     triggerTransition();
                 }
             });

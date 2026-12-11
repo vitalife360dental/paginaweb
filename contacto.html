@@ -534,7 +534,7 @@
     <header class="header" style="background: rgba(3, 3, 3, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255, 255, 255, 0.02); z-index: 99;">
         <div class="header-container">
             <a href="index.html" class="logo">
-                <img src="logo_horizontal.png" alt="Vitalife 360 Logo" style="height: 32px; width: auto;">
+                <img src="assets/brand/vitalife-general.svg" alt="VitaLife 360" style="height: 32px; width: auto;">
             </a>
             <nav class="nav">
                 <a href="index.html" class="btn-nav-back">Página WEB</a>
@@ -664,10 +664,32 @@
                     <input type="text" id="cedula" name="cedula" placeholder="Ej. 1724276496" required>
                 </div>
 
-                <!-- Campo: Fecha de Nacimiento -->
+                <!-- Campo: Fecha de Nacimiento (Día, Mes, Año) -->
                 <div class="form-field" style="margin-bottom: 22px;">
-                    <label for="dob">Fecha de Nacimiento</label>
-                    <input type="date" id="dob" name="dob" required style="color-scheme: dark; color: #fff;">
+                    <label>Fecha de Nacimiento</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 12px;">
+                        <select id="dob-day" name="dob-day" required>
+                            <option value="" disabled selected>Día</option>
+                        </select>
+                        <select id="dob-month" name="dob-month" required>
+                            <option value="" disabled selected>Mes</option>
+                            <option value="01">Enero</option>
+                            <option value="02">Febrero</option>
+                            <option value="03">Marzo</option>
+                            <option value="04">Abril</option>
+                            <option value="05">Mayo</option>
+                            <option value="06">Junio</option>
+                            <option value="07">Julio</option>
+                            <option value="08">Agosto</option>
+                            <option value="09">Septiembre</option>
+                            <option value="10">Octubre</option>
+                            <option value="11">Noviembre</option>
+                            <option value="12">Diciembre</option>
+                        </select>
+                        <select id="dob-year" name="dob-year" required>
+                            <option value="" disabled selected>Año</option>
+                        </select>
+                    </div>
                 </div>
 
                 <!-- Campo dinámico para especificar otro tratamiento (oculto por defecto) -->
@@ -943,6 +965,24 @@
             }
         });
 
+        // Poblar dinámicamente los selectores de Día y Año para la fecha de nacimiento
+        const daySelect = document.getElementById('dob-day');
+        const yearSelect = document.getElementById('dob-year');
+
+        // Poblar días (01 al 31)
+        for (let d = 1; d <= 31; d++) {
+            const val = d.toString().padStart(2, '0');
+            const opt = new Option(val, val);
+            daySelect.add(opt);
+        }
+
+        // Poblar años (desde el año actual descendiendo hasta 1920)
+        const currentYear = new Date().getFullYear();
+        for (let y = currentYear; y >= 1920; y--) {
+            const opt = new Option(y, y);
+            yearSelect.add(opt);
+        }
+
         // Formulario de Citas
         document.getElementById('appointment-form').addEventListener('submit', function(e) {
             e.preventDefault();
@@ -950,16 +990,12 @@
             const phone = document.getElementById('phone').value;
             const email = document.getElementById('email').value;
             const cedula = document.getElementById('cedula').value;
-            const dob = document.getElementById('dob').value;
             
-            // Convertir fecha de YYYY-MM-DD a formato DD/MM/YYYY para Google Forms y WhatsApp
-            let formattedDob = dob;
-            if (dob) {
-                const parts = dob.split('-');
-                if (parts.length === 3) {
-                    formattedDob = `${parts[2]}/${parts[1]}/${parts[0]}`;
-                }
-            }
+            // Recoger los 3 valores de fecha seleccionados por separado
+            const dobDay = document.getElementById('dob-day').value;
+            const dobMonth = document.getElementById('dob-month').value;
+            const dobYear = document.getElementById('dob-year').value;
+            const formattedDob = `${dobDay}/${dobMonth}/${dobYear}`;
             
             let selectedTreatment = treatmentSelect.options[treatmentSelect.selectedIndex].text;
             if (treatmentSelect.value === 'otro') {

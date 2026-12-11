@@ -3,53 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>oenvia | Cuidado Dental Diseñado Para Mayor Comodidad</title>
-    <meta name="description" content="Descubre tratamientos a medida, diagnósticos de vanguardia y un equipo dedicado a tu bienestar a largo plazo en oenvia.">
+    <title>Vita Life 360 | Estética Dental y Óptica</title>
+    <meta name="description" content="Diseño de sonrisa y óptica en Vita Life 360. Descubre una experiencia de cuidado y estética pensada para tu sonrisa y tu mirada.">
     <!-- Google Fonts: Outfit for clean modern geometric look -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=64">
+    <link rel="stylesheet" href="style.css?v=83">
     <!-- Script defer para animaciones dinámicas de scroll -->
-    <script src="main.js?v=64" defer></script>
+    <script src="main.js?v=83" defer></script>
 </head>
 <body>
-    <!-- Bloqueador de Móviles para index.html (Redirige o muestra mensaje) -->
-    <div id="mobile-redirect-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #030303; z-index: 99999; flex-direction: column; align-items: center; justify-content: center; padding: 30px; text-align: center; font-family: 'Outfit', sans-serif;">
-        <img src="logo_horizontal.png" alt="Vitalife 360" style="height: 45px; margin-bottom: 40px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.1));">
-        
-        <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.06); padding: 35px 25px; border-radius: 24px; max-width: 400px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); backdrop-filter: blur(10px);">
-            <span style="font-size: 0.8rem; letter-spacing: 2px; color: #d7c19b; font-weight: 600; display: block; margin-bottom: 15px;">EXPERIENCIA PREMIUM</span>
-            <h2 style="font-size: 1.5rem; color: #fff; margin-bottom: 15px; font-weight: 500; letter-spacing: -0.5px;">Optimizado para Computadoras</h2>
-            <p style="font-size: 0.9rem; color: #888; line-height: 1.6; margin-bottom: 30px;">Nuestra web principal está diseñada para vivirse en pantalla grande. Para reservar citas o enviarnos sugerencias desde tu celular, ingresa a nuestro portal móvil.</p>
-            
-            <a href="contacto.html" style="display: inline-block; width: 100%; padding: 15px 30px; background: linear-gradient(135deg, #111 0%, #1a1a1a 100%); color: #d7c19b; text-decoration: none; border-radius: 12px; font-weight: 600; font-size: 0.95rem; border: 1px solid rgba(215, 193, 155, 0.3); box-shadow: 0 4px 20px rgba(215, 193, 155, 0.1); transition: all 0.3s ease;">
-                Ingresar al Portal Móvil
-            </a>
-        </div>
-    </div>
-    
-    <script>
-        // Detectar si es dispositivo móvil o pantalla pequeña al cargar
-        if (window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
-            document.getElementById('mobile-redirect-overlay').style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-        }
-    </script>
-
     <header class="header">
         <div class="logo">
-            <img src="logo_horizontal.png" alt="Vitalife 360 Dental Studio" class="logo-img">
+            <img src="assets/brand/vitalife-general.svg" alt="VitaLife 360" class="logo-img">
         </div>
-        <nav class="nav">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+        <nav class="nav" id="main-navigation" aria-label="Navegación principal">
             <a href="#inicio" class="nav-link active">INICIO</a>
-            <a href="#servicios" class="nav-link">SERVICIOS</a>
+            <a href="#servicios" class="nav-link" data-specialty="dental">DENTAL</a>
+            <a href="#optica" class="nav-link" data-specialty="optica">ÓPTICA</a>
             <a href="#equipo" class="nav-link">NUESTRO EQUIPO</a>
             <a href="#testimonios" class="nav-link">TESTIMONIOS</a>
             <a href="#ubicacion" class="nav-link">UBICACIÓN</a>
         </nav>
         <a href="contacto.html" class="btn btn-outline" id="btn-agenda">
-            CONTÁCTANOS
+            <span class="contact-label">CONTACTO</span>
             <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="7" y1="17" x2="17" y2="7"></line>
                 <polyline points="7 7 17 7 17 17"></polyline>
@@ -63,8 +42,9 @@
 
         <!-- Capa de Video (Base central fija que viaja al segundo bloque) -->
         <div class="video-container">
-            <video class="tooth-video" autoplay loop muted playsinline>
-                <source src="Brush_painting_tooth_with_paint_202607090001.mp4" type="video/mp4">
+            <video class="tooth-video" autoplay loop muted playsinline preload="auto" poster="hero-dental-optica-poster.jpg" aria-label="Un pincel pinta una muela y su salpicadura da forma a unas gafas">
+                <source src="hero-dental-optica-mobile.mp4" media="(max-width: 768px)" type="video/mp4">
+                <source src="hero-dental-optica.mp4" type="video/mp4">
                 Tu navegador no soporta el tag de video.
             </video>
         </div>
@@ -89,9 +69,21 @@
                     </div>
                 </div>
 
+                <!-- Botón Explora -->
+                <div class="explore-btn-container animate-fade-in" style="animation-delay: 0.5s;">
+                    <a href="#especialidades" class="btn btn-solid" id="btn-explore">
+                        ELIGE TU EXPERIENCIA
+                        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </a>
+                </div>
+
+
                 <!-- Descripción inferior izquierda -->
                 <p class="hero-desc-left animate-fade-in" style="animation-delay: 0.4s;">
-                    DESDE REVISIONES DE RUTINA HASTA RESTAURACIONES ESPECIALIZADAS, CREAMOS SONRISAS SALUDABLES CADA DÍA.
+                    ESTÉTICA DENTAL Y ÓPTICA. DISEÑAMOS SONRISAS Y TE AYUDAMOS A ENCONTRAR LA MONTURA QUE EXPRESA TU ESTILO.
                 </p>
             </div>
 
@@ -100,29 +92,68 @@
                 <!-- Descripción superior derecha -->
                 <div class="hero-desc-right-container animate-fade-in" style="animation-delay: 0.3s;">
                     <p class="hero-desc-right">
-                        DESCUBRE TRATAMIENTOS A MEDIDA, DIAGNÓSTICOS DE VANGUARDIA Y UN EQUIPO DEDICADO A TU BIENESTAR A LARGO PLAZO.
+                        EL ARTE DE CUIDAR CADA DETALLE DE TU SONRISA Y TU MIRADA.
                     </p>
-                </div>
-
-                <!-- Botón Explora -->
-                <div class="explore-btn-container animate-fade-in" style="animation-delay: 0.5s;">
-                    <a href="#servicios" class="btn btn-solid" id="btn-explore">
-                        EXPLORA NUESTROS SERVICIOS
-                        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                    </a>
                 </div>
 
                 <!-- Título Principal Inferior Derecho -->
                 <h1 class="hero-title-right animate-fade-in" style="animation-delay: 0.6s;">
-                    CUIDADO DENTAL<br>DISEÑADO PARA<br>MAYOR COMODIDAD
+                    TU SONRISA.<br>TU MIRADA.<br>DISEÑADAS PARA TI.
                 </h1>
             </div>
         </div>
     </main>
 
+    <!-- Gotas compartidas: enlazan la portada con el fondo de Diseño de Sonrisa. -->
+    <div class="paint-bridge" aria-hidden="true">
+        <video class="paint-bridge-video" loop muted playsinline preload="auto">
+            <source src="video_202607091412.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <section class="specialty-entry" id="especialidades" aria-labelledby="specialty-title">
+        <div class="specialty-paint" aria-hidden="true">
+            <video autoplay loop muted playsinline preload="metadata" poster="paint-drops-poster.jpg" class="specialty-paint-video">
+                <source src="video_202607091412.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="specialty-intro animate-on-scroll">
+            <span class="specialty-eyebrow">VITALIFE 360</span>
+            <h2 id="specialty-title">El arte de verte bien.</h2>
+            <p>Tu sonrisa y tu mirada. Elige por dónde empezar.</p>
+        </div>
+        <div class="specialty-grid">
+            <button type="button" class="specialty-card specialty-dental animate-on-scroll" data-specialty="dental" aria-controls="dental-panel" aria-pressed="false">
+                <span class="specialty-eyebrow">TU SONRISA</span>
+                <svg class="specialty-symbol" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                    <path d="M60 26C43 12 22 23 25 45c2 14 7 21 10 39 4 24 13 17 15 0 2-15 6-22 10-22s8 7 10 22c2 17 11 24 15 0 3-18 8-25 10-39 3-22-18-33-35-19Z" stroke="currentColor" stroke-width="2"/>
+                    <path d="M46 28c7 5 15 8 24 5M36 44c1-5 4-8 8-10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span class="specialty-card-title">Dental<span class="specialty-dot">.</span></span>
+                <span class="specialty-card-copy">El diseño de tu sonrisa empieza aquí.</span>
+                <span class="specialty-card-cta">EXPLORAR DENTAL <span aria-hidden="true">↗</span></span>
+            </button>
+            <div class="specialty-clear-space" aria-hidden="true"></div>
+            <button type="button" class="specialty-card specialty-optica animate-on-scroll" data-specialty="optica" aria-controls="optica-panel" aria-pressed="false">
+                <span class="specialty-eyebrow">TU MIRADA</span>
+                <svg class="specialty-symbol" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                    <rect x="10" y="45" width="42" height="32" rx="13" stroke="currentColor" stroke-width="2"/>
+                    <rect x="68" y="45" width="42" height="32" rx="13" stroke="currentColor" stroke-width="2"/>
+                    <path d="M52 54c5-6 11-6 16 0M10 52 6 35l9-6M110 52l4-17-9-6M20 54l8-3M78 54l8-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span class="specialty-card-title">Óptica<span class="specialty-dot">.</span></span>
+                <span class="specialty-card-copy">Encuentra la montura que expresa tu estilo.</span>
+                <span class="specialty-card-cta">EXPLORAR ÓPTICA <span aria-hidden="true">↗</span></span>
+            </button>
+        </div>
+    </section>
+
+    <nav class="specialty-switch" aria-label="Cambiar especialidad" hidden>
+        <button type="button" data-specialty="dental" aria-controls="dental-panel" aria-pressed="false">Dental</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-specialty="optica" aria-controls="optica-panel" aria-pressed="false">Óptica</button>
+    </nav>
+    <div id="dental-panel" class="specialty-panel" data-specialty-panel="dental" hidden>
     <!-- Segundo Bloque: Sección Diseño de Sonrisa (Enfoque limpio y editorial) -->
     <section class="services-section" id="servicios">
         <!-- Contenedor del segundo video con zoom de entrada en pantalla completa/fondo -->
@@ -137,7 +168,8 @@
             <div class="services-left-anchor">
                 <div class="interactive-smile-svg-wrapper">
                     <!-- Video corto tipo GIF (IMG_6481.mov) para diseño de sonrisa -->
-                    <video autoplay loop muted playsinline class="services-placeholder-img" style="width: 100%; min-height: 280px; display: block; border-radius: 16px; border: 1px solid #1a1a1a; background: #000; object-fit: cover;">
+                    <video preload="metadata" poster="IMG_6481_opt-poster.jpg" loop muted playsinline class="services-placeholder-img" style="width: 100%; min-height: 280px; display: block; border-radius: 16px; border: 1px solid #1a1a1a; background: #000; object-fit: cover;">
+                        <source src="IMG_6481_opt-mobile.mp4" media="(max-width: 768px)" type="video/mp4">
                         <source src="IMG_6481_opt.mp4" type="video/mp4">
                         Tu navegador no soporta el tag de video.
                     </video>
@@ -213,15 +245,12 @@
                         <p class="pillar-text">RESPALDAMOS TU BIENESTAR A LARGO PLAZO CON MATERIALES BIOCOMPATIBLES DE LA MÁS ALTA CALIDAD.</p>
                     </div>
                 </div>
-
-                <div class="editorial-cta animate-on-scroll" style="transition-delay: 0.3s;">
-                    <a href="#contacto" class="btn btn-outline">
-                        SABER MÁS SOBRE EL PROCESO
-                        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                    </a>
+                <div class="smile-catalog-entry animate-on-scroll">
+                    <!-- Preparado para enlazar el catálogo cuando esté disponible. -->
+                    <button type="button" class="catalog-pending catalog-smiles" disabled title="Catálogo próximamente">
+                        <span>CATÁLOGO DE SONRISAS VITALIFE</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                    </button>
                 </div>
             </div>
         </div>
@@ -297,22 +326,13 @@
                         <p class="pillar-text">ALINEADORES ESTÉTICOS REMOVIBLES DE ÚLTIMA TECNOLOGÍA QUE SE ADAPTAN DE FORMA PRÁCTICA A TU RITMO DE VIDA DIARIO.</p>
                     </div>
                 </div>
-
-                <div class="editorial-cta animate-on-scroll" style="transition-delay: 0.3s;">
-                    <a href="#contacto" class="btn btn-outline">
-                        SABER MÁS SOBRE EL TRATAMIENTO
-                        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                    </a>
-                </div>
             </div>
 
             <!-- Espacio receptor para el futuro video (Icono Interactivo de Ortodoncia) -->
             <div class="services-right-anchor">
                 <div class="interactive-ortho-svg-wrapper">
-                    <video autoplay loop muted playsinline class="services-placeholder-img" style="width: 100%; min-height: 280px; display: block; border-radius: 16px; border: 1px solid #1a1a1a; background: #000; object-fit: cover;">
+                    <video preload="metadata" poster="Dentist_places_bracket_on_tooth_cropped-poster.jpg" loop muted playsinline class="services-placeholder-img" style="width: 100%; min-height: 280px; display: block; border-radius: 16px; border: 1px solid #1a1a1a; background: #000; object-fit: cover;">
+                        <source src="Dentist_places_bracket_on_tooth_cropped-mobile.mp4" media="(max-width: 768px)" type="video/mp4">
                         <source src="Dentist_places_bracket_on_tooth_cropped.mp4" type="video/mp4">
                         Tu navegador no soporta el tag de video.
                     </video>
@@ -325,14 +345,15 @@
     <section class="services-section" id="implantes" style="border-top: 1px solid #111;">
         <!-- Contenedor del cuarto video/imagen (Imagen de fondo con zoom de entrada) -->
         <div class="fourth-video-wrapper">
-            <img src="Vitalife360_DENTAL_web_banner_2K_202607092020.jpeg" alt="Implantes dentales premium" class="fourth-tooth-image">
+            <img loading="lazy" src="Vitalife360_DENTAL_web_banner_2K_202607092020.jpeg" alt="Implantes dentales premium" class="fourth-tooth-image">
         </div>
 
         <div class="services-container">
             <div class="services-left-anchor">
                 <div class="interactive-implant-svg-wrapper">
                     <!-- Video corto tipo GIF (IMG_3256.mov) para implantes -->
-                    <video autoplay loop muted playsinline class="services-placeholder-img" style="width: 100%; min-height: 280px; display: block; border-radius: 16px; border: 1px solid #1a1a1a; background: #000; object-fit: cover;">
+                    <video preload="metadata" poster="IMG_3256_opt-poster.jpg" loop muted playsinline class="services-placeholder-img" style="width: 100%; min-height: 280px; display: block; border-radius: 16px; border: 1px solid #1a1a1a; background: #000; object-fit: cover;">
+                        <source src="IMG_3256_opt-mobile.mp4" media="(max-width: 768px)" type="video/mp4">
                         <source src="IMG_3256_opt.mp4" type="video/mp4">
                         Tu navegador no soporta el tag de video.
                     </video>
@@ -389,16 +410,6 @@
                         <p class="pillar-text">IMPLANTES BIOCOMPATIBLES CON GARANTÍA DE OSTEODEGRACIÓN Y CORONAS DE CIRCONIO DE ALTA RESISTENCIA.</p>
                     </div>
                 </div>
-
-                <div class="editorial-cta animate-on-scroll" style="transition-delay: 0.3s;">
-                    <a href="#contacto" class="btn btn-outline">
-                        SABER MÁS SOBRE IMPLANTES
-                        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                    </a>
-                </div>
             </div>
     </section>
 
@@ -407,6 +418,7 @@
         <!-- Contenedor del quinto video (Video de fondo con zoom de entrada) -->
         <div class="fifth-video-wrapper">
             <video class="fifth-tooth-video" autoplay loop muted playsinline>
+                <source src="team-transition-mobile.mp4" media="(max-width: 768px)" type="video/mp4">
                 <source src="White_paint_drops_move_sideways_202607151818.mp4" type="video/mp4">
                 Tu navegador no soporta el tag de video.
             </video>
@@ -465,23 +477,14 @@
                         <p class="pillar-text">REGENERACIÓN ÓSEA GUIADA DE ALTA GAMA PARA LA PREPARACIÓN Y COLOCACIÓN EXITOSA DE IMPLANTES.</p>
                     </div>
                 </div>
-
-                <div class="editorial-cta animate-on-scroll" style="transition-delay: 0.3s;">
-                    <a href="#contacto" class="btn btn-outline">
-                        SABER MÁS SOBRE CIRUGÍA
-                        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                    </a>
-                </div>
             </div>
 
             <!-- Lado Derecho (Video de Cirugía / Bucle silencioso tipo GIF) -->
             <div class="services-right-anchor">
                 <div class="interactive-surgery-svg-wrapper">
                     <!-- Video en bucle tipo GIF para cirugía bucal -->
-                    <video autoplay loop muted playsinline class="services-placeholder-img" style="width: 100%; min-height: 280px; display: block; border-radius: 16px; border: 1px solid #1a1a1a; background: #000; object-fit: cover;">
+                    <video preload="metadata" poster="IMG_5603_opt-poster.jpg" loop muted playsinline class="services-placeholder-img" style="width: 100%; min-height: 280px; display: block; border-radius: 16px; border: 1px solid #1a1a1a; background: #000; object-fit: cover;">
+                        <source src="IMG_5603_opt-mobile.mp4" media="(max-width: 768px)" type="video/mp4">
                         <source src="IMG_5603_opt.mp4" type="video/mp4">
                         Tu navegador no soporta el tag de video.
                     </video>
@@ -490,11 +493,38 @@
         </div>
     </section>
 
+    </div>
+    <section id="optica-panel" class="specialty-panel optics-section" data-specialty-panel="optica" hidden aria-labelledby="optics-title">
+        <div class="specialty-paint" aria-hidden="true">
+            <video autoplay loop muted playsinline preload="metadata" poster="paint-drops-poster.jpg" class="specialty-paint-video">
+                <source src="video_202607091412.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="optics-content" id="optica">
+            <span class="specialty-eyebrow">VITALIFE 360 · ÓPTICA</span>
+            <svg class="optics-symbol" viewBox="0 0 120 100" fill="none" aria-hidden="true">
+                <rect x="10" y="35" width="42" height="32" rx="13" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="68" y="35" width="42" height="32" rx="13" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M52 44c5-6 11-6 16 0M10 42 6 25l9-6M110 42l4-17-9-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <h2 id="optics-title">Tu mirada.<br><span>Tu propio estilo.</span></h2>
+            <p>Una montura es parte de cómo te ves y de cómo te expresas. Encuentra tu próxima mirada en Vita Life.</p>
+            <div class="optics-catalog" aria-label="Catálogo de armazones">
+                <span class="specialty-eyebrow">EXPLORA NUESTRA COLECCIÓN</span>
+                <h3>Armazones para ti.</h3>
+                <p>Descubre los armazones, encuentra tu estilo y consulta los detalles de cada modelo.</p>
+                <a class="catalog-link" href="catalogo-optica/index.html">VER CATÁLOGO DE ARMAZONES
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <!-- Sección Nuestro Equipo (Diseño de Lujo Editorial - Enfoque Clínico Anónimo por Seguridad) -->
     <section class="team-section animate-on-scroll" id="equipo" style="border-top: 1px solid #111; position: relative;">
         <!-- Video de fondo: Pintura blanca fluyendo desde los lados y formando la muela en el centro -->
         <div class="team-video-wrapper">
-            <video class="team-bg-video" autoplay muted loop playsinline>
+            <video class="team-bg-video" muted loop playsinline preload="metadata" poster="team-transition-poster.jpg">
                 <source src="White_paint_drops_move_sideways_202607151818.mp4" type="video/mp4">
             </video>
             <!-- Overlay oscuro para dar contraste y legibilidad a las tarjetas -->
@@ -513,7 +543,7 @@
             <!-- Card 1: Estética Dental (Desliza desde la izquierda) -->
             <div class="team-card slide-from-left animate-on-scroll" style="transition-delay: 0.1s;">
                 <div class="doctor-image-wrapper standard-img-wrapper">
-                    <img src="https://i.ibb.co/DgpcrdxY/IMG-2933.jpg" alt="Vitalife - Estética Dental">
+                    <img loading="lazy" src="https://i.ibb.co/DgpcrdxY/IMG-2933.jpg" alt="Vitalife - Estética Dental">
                 </div>
                 <div class="doctor-info" style="margin-top: 20px; text-align: left;">
                     <span class="doctor-specialty">DISEÑO & ARMONIZACIÓN</span>
@@ -525,7 +555,7 @@
             <!-- Card 2: Ortodoncia (Desliza desde la izquierda) -->
             <div class="team-card slide-from-left animate-on-scroll" style="transition-delay: 0.3s;">
                 <div class="doctor-image-wrapper standard-img-wrapper">
-                    <img src="7dc9408f-c878-4ba5-8a54-57a6538c1599.JPG" alt="Vitalife - Ortodoncia" style="object-position: center 25%;">
+                    <img loading="lazy" src="7dc9408f-c878-4ba5-8a54-57a6538c1599.JPG" alt="Vitalife - Ortodoncia" style="object-position: center 25%;">
                 </div>
                 <div class="doctor-info" style="margin-top: 20px; text-align: left;">
                     <span class="doctor-specialty">ALINEACIÓN DE VANGUARDIA</span>
@@ -537,7 +567,7 @@
             <!-- Card 3: Endodoncia (Aparece en el centro al formarse la muela) -->
             <div class="team-card fade-in-center animate-on-scroll" style="transition-delay: 0.5s;">
                 <div class="doctor-image-wrapper standard-img-wrapper">
-                    <img src="32c45541-3e35-4e5a-a052-c929f284c094.JPG_2K_202607142346.jpeg" alt="Vitalife - Endodoncia" style="object-position: center 20%;">
+                    <img loading="lazy" src="32c45541-3e35-4e5a-a052-c929f284c094.JPG_2K_202607142346.jpeg" alt="Vitalife - Endodoncia" style="object-position: center 20%;">
                 </div>
                 <div class="doctor-info" style="margin-top: 20px; text-align: left;">
                     <span class="doctor-specialty">SALUD DENTAL INTERNA</span>
@@ -549,7 +579,7 @@
             <!-- Card 4: Implantes Dentales (Desliza desde la derecha) -->
             <div class="team-card slide-from-right animate-on-scroll" style="transition-delay: 0.3s;">
                 <div class="doctor-image-wrapper standard-img-wrapper">
-                    <img src="https://i.ibb.co/1YS09yjQ/IMG-2936.jpg" alt="Vitalife - Implantes Dentales">
+                    <img loading="lazy" src="https://i.ibb.co/1YS09yjQ/IMG-2936.jpg" alt="Vitalife - Implantes Dentales">
                 </div>
                 <div class="doctor-info" style="margin-top: 20px; text-align: left;">
                     <span class="doctor-specialty">RESTAURACIÓN PREMIUM</span>
@@ -561,7 +591,7 @@
             <!-- Card 5: Bioseguridad (Desliza desde la derecha) -->
             <div class="team-card slide-from-right animate-on-scroll" style="transition-delay: 0.1s;">
                 <div class="doctor-image-wrapper standard-img-wrapper">
-                    <img src="https://i.ibb.co/C5ZgSJD9/IMG-3068.jpg" alt="Vitalife - Bioseguridad">
+                    <img loading="lazy" src="https://i.ibb.co/C5ZgSJD9/IMG-3068.jpg" alt="Vitalife - Bioseguridad">
                 </div>
                 <div class="doctor-info" style="margin-top: 20px; text-align: left;">
                     <span class="doctor-specialty">NORMAS DE ÉLITE</span>
@@ -576,7 +606,8 @@
     <section class="testimonials-section" id="testimonios" style="border-top: 1px solid #111; padding: 100px 8% 80px 8%; position: relative; overflow: hidden;">
         <!-- Video de Fondo Sincronizado -->
         <div class="testimonials-video-bg-wrapper">
-            <video class="testimonials-video-bg" loop muted playsinline preload="auto">
+            <video class="testimonials-video-bg" loop muted playsinline preload="metadata" poster="video-testimonio-poster.jpg" aria-label="Manos con guantes y pincel en una transición de pintura">
+                <source src="video-testimonio-mobile.mp4" media="(max-width: 768px)" type="video/mp4">
                 <source src="video_testimonio.mp4" type="video/mp4">
             </video>
             <div class="testimonials-video-overlay"></div>
@@ -597,7 +628,7 @@
             <!-- Testimonio 1 -->
             <div class="testimonial-card">
                 <div class="testimonial-img-wrapper">
-                    <img src="https://i.ibb.co/cSJL4Qm4/IMG-3065-2.jpg" alt="Testimonio Vitalife 360">
+                    <img loading="lazy" src="https://i.ibb.co/cSJL4Qm4/IMG-3065-2.jpg" alt="Testimonio Vitalife 360">
                 </div>
                 <div class="testimonial-content">
                     <div class="testimonial-user">
@@ -623,7 +654,7 @@
             <!-- Testimonio 2 -->
             <div class="testimonial-card">
                 <div class="testimonial-img-wrapper">
-                    <img src="https://i.ibb.co/HfMDGvk9/IMG-2913.jpg" alt="Testimonio Vitalife 360">
+                    <img loading="lazy" src="https://i.ibb.co/HfMDGvk9/IMG-2913.jpg" alt="Testimonio Vitalife 360">
                 </div>
                 <div class="testimonial-content">
                     <div class="testimonial-user">
@@ -649,7 +680,7 @@
             <!-- Testimonio 3 -->
             <div class="testimonial-card">
                 <div class="testimonial-img-wrapper">
-                    <img src="https://i.ibb.co/bgHXVWgy/IMG-2935.jpg" alt="Testimonio Vitalife 360">
+                    <img loading="lazy" src="assets/images/IMG-2935.jpg" alt="Testimonio Vitalife 360">
                 </div>
                 <div class="testimonial-content">
                     <div class="testimonial-user">
@@ -675,7 +706,7 @@
             <!-- Testimonio 4 -->
             <div class="testimonial-card">
                 <div class="testimonial-img-wrapper">
-                    <img src="https://i.ibb.co/LX4X24WQ/IMG-2934.jpg" alt="Testimonio Vitalife 360">
+                    <img loading="lazy" src="https://i.ibb.co/LX4X24WQ/IMG-2934.jpg" alt="Testimonio Vitalife 360">
                 </div>
                 <div class="testimonial-content">
                     <div class="testimonial-user">
@@ -701,7 +732,7 @@
             <!-- Testimonio 5 -->
             <div class="testimonial-card">
                 <div class="testimonial-img-wrapper">
-                    <img src="https://i.ibb.co/j96r3TFk/Captura-de-pantalla-2026-04-18-a-la-s-11-11-26-p-m.jpg" alt="Testimonio Vitalife 360">
+                    <img loading="lazy" src="assets/images/Captura-de-pantalla-2026-04-18-a-la-s-11-11-26-p-m.png" alt="Testimonio Vitalife 360">
                 </div>
                 <div class="testimonial-content">
                     <div class="testimonial-user">
@@ -727,7 +758,7 @@
             <!-- Testimonio 6 (Último Testimonio) -->
             <div class="testimonial-card">
                 <div class="testimonial-img-wrapper">
-                    <img src="ultimo_testimonio.png" alt="Testimonio Vitalife 360" style="object-position: center 65%;">
+                    <img loading="lazy" src="ultimo_testimonio.png" alt="Testimonio Vitalife 360" style="object-position: center 65%;">
                 </div>
                 <div class="testimonial-content">
                     <div class="testimonial-user">
@@ -806,7 +837,7 @@
             <!-- Card 1: Elegancia -->
             <div class="studio-card">
                 <div class="studio-img-wrapper">
-                    <img src="https://i.ibb.co/ksrX3g5T/IMG-2821.jpg" alt="Vitalife 360 Dental Studio - Elegancia">
+                    <img loading="lazy" src="assets/images/IMG-2821.jpg" alt="Vitalife 360 Dental Studio - Elegancia">
                 </div>
                 <div class="studio-info" style="margin-top: 20px; text-align: left;">
                     <span style="font-size: 0.7rem; color: #D7C19B; letter-spacing: 1px; font-weight: 500;">INSTALACIONES</span>
@@ -818,7 +849,7 @@
             <!-- Card 2: Sala Quirúrgica -->
             <div class="studio-card">
                 <div class="studio-img-wrapper">
-                    <img src="https://i.ibb.co/7tDwYrHg/IMG-2864.jpg" alt="Vitalife 360 Dental Studio - Sala Quirúrgica">
+                    <img loading="lazy" src="assets/images/IMG-2864.jpg" alt="Vitalife 360 Dental Studio - Sala Quirúrgica">
                 </div>
                 <div class="studio-info" style="margin-top: 20px; text-align: left;">
                     <span style="font-size: 0.7rem; color: #D7C19B; letter-spacing: 1px; font-weight: 500;">TECNOLOGÍA CLÍNICA</span>
@@ -830,7 +861,7 @@
             <!-- Card 3: Tecnología -->
             <div class="studio-card">
                 <div class="studio-img-wrapper">
-                    <img src="IMG_6952.jpg" alt="Vitalife 360 Dental Studio - Tecnología">
+                    <img loading="lazy" src="IMG_6952.jpg" alt="Vitalife 360 Dental Studio - Tecnología">
                 </div>
                 <div class="studio-info" style="margin-top: 20px; text-align: left;">
                     <span style="font-size: 0.7rem; color: #D7C19B; letter-spacing: 1px; font-weight: 500;">DIAGNÓSTICO 3D</span>
@@ -842,7 +873,7 @@
             <!-- Card 4: Consultas -->
             <div class="studio-card">
                 <div class="studio-img-wrapper">
-                    <img src="https://i.ibb.co/n8ngYpvF/IMG-2812.jpg" alt="Vitalife 360 Dental Studio - Consultorios">
+                    <img loading="lazy" src="assets/images/IMG-2812.jpg" alt="Vitalife 360 Dental Studio - Consultorios">
                 </div>
                 <div class="studio-info" style="margin-top: 20px; text-align: left;">
                     <span style="font-size: 0.7rem; color: #D7C19B; letter-spacing: 1px; font-weight: 500;">ATENCIÓN PERSONALIZADA</span>
@@ -854,7 +885,7 @@
             <!-- Card 5: Confort -->
             <div class="studio-card">
                 <div class="studio-img-wrapper">
-                    <img src="https://i.ibb.co/8nvMk39K/IMG-2911.jpg" alt="Vitalife 360 Dental Studio - Confort">
+                    <img loading="lazy" src="assets/images/IMG-2911.jpg" alt="Vitalife 360 Dental Studio - Confort">
                 </div>
                 <div class="studio-info" style="margin-top: 20px; text-align: left;">
                     <span style="font-size: 0.7rem; color: #D7C19B; letter-spacing: 1px; font-weight: 500;">ESTILO VITALIFE</span>
