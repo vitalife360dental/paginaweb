@@ -2186,3 +2186,7 @@ body {
     .optometrist-detail p { font-size: 1.05rem; }
 }
 .optometrist-bio { background: radial-gradient(ellipse at center, #000e 30%, #0009 65%, transparent 100%); }
+
+/* Bordes del retrato fundidos con el fondo negro. */
+.optometrist-portrait > img { mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%); }
+.optometrist-detail img { mask-image: linear-gradient(to bottom, #000 0%, #000 85%, transparent 100%); }
