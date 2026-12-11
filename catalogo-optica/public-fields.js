@@ -1,16 +1,5 @@
 /* Los precios y medidas guardados en el panel sustituyen solo los datos editables. */
 'use strict';
-function catalogPrice(product) {
-  return typeof product.price === 'number' && Number.isFinite(product.price)
-    ? new Intl.NumberFormat('es-EC', { style: 'currency', currency: 'USD' }).format(product.price)
-    : 'Por confirmar';
-}
-function catalogMeasure(product, key) {
-  return typeof product[key] === 'number' && Number.isFinite(product[key]) ? `${product[key]} mm` : 'Por confirmar';
-}
-function catalogAvailability(product) {
-  return ({ disponible: 'Disponible', agotado: 'Agotado', consultar: 'Consultar' })[product.availability] || 'Consultar';
-}
 async function refreshCatalogFields() {
   try {
     const response = await fetch('/.netlify/functions/catalog?action=public', { cache: 'no-store', signal: AbortSignal.timeout(8000) });

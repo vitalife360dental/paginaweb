@@ -5,7 +5,7 @@
 <main>
   <section id="login-panel" class="login-panel" aria-labelledby="login-title">
     <span class="eyebrow">TU CATÁLOGO, AL DÍA</span><h1 id="login-title">Un espacio<br>para gestionar.</h1><p>Edita precios, medidas y disponibilidad de tus armazones.</p>
-    <form id="login-form"><label for="password">Contraseña privada</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256"><button class="primary" id="login-button">Entrar al panel</button></form>
+    <form id="login-form" method="post"><label for="password">Contraseña privada</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256"><button class="primary" id="login-button">Entrar al panel</button></form>
     <p id="login-message" role="status" aria-live="polite">Comprobando acceso…</p><a id="activate" href="activar.html" class="back" hidden>Preparar mi acceso privado ↗</a>
     <a class="back" href="../">Volver al catálogo ↗</a>
   </section>
@@ -17,7 +17,7 @@
       <article id="editor" aria-labelledby="product-name">
         <div class="product-heading"><div><span id="product-code" class="eyebrow"></span><h2 id="product-name"></h2><p id="product-brand" class="muted"></p></div><div class="photo"><img id="product-photo" alt="" width="180" height="110"></div></div>
         <a id="public-link" target="_blank" rel="noopener" class="back">Ver ficha pública ↗</a>
-        <form id="edit-form">
+        <form id="edit-form" method="post">
           <fieldset><legend>Precio y disponibilidad</legend><div class="fields-two"><div><label for="price">Precio del armazón (USD)</label><input id="price" name="price" type="number" inputmode="decimal" min="0" max="100000" step="0.01" placeholder="Por confirmar"><small>Escribe solo el precio del armazón.</small></div><div><label for="availability">Disponibilidad</label><select id="availability" name="availability"><option value="consultar">Consultar</option><option value="disponible">Disponible</option><option value="agotado">Agotado</option></select></div></div></fieldset>
           <fieldset><legend>Medidas del armazón</legend><p class="muted">Busca los números impresos dentro de la varilla. Por ejemplo: 52 □ 18 — 140.</p><div class="fields-three"><div><label for="lensWidth">Ancho del lente</label><div class="with-unit"><input id="lensWidth" name="lensWidth" type="number" inputmode="decimal" min="20" max="90" step="0.5" placeholder="52"><span>mm</span></div></div><div><label for="bridge">Puente</label><div class="with-unit"><input id="bridge" name="bridge" type="number" inputmode="decimal" min="5" max="40" step="0.5" placeholder="18"><span>mm</span></div></div><div><label for="temple">Largo de varilla</label><div class="with-unit"><input id="temple" name="temple" type="number" inputmode="decimal" min="80" max="200" step="0.5" placeholder="140"><span>mm</span></div></div></div><small>Deja vacío lo que todavía no conoces. La ficha mostrará «Por confirmar».</small></fieldset>
           <div class="save-row"><button class="primary" id="save" type="submit">Guardar y publicar</button><span id="save-message" role="status" aria-live="polite"></span></div><p id="updated" class="muted"></p>
