@@ -2151,3 +2151,38 @@ body {
 .catalog-link:hover { background:#5dc0bb30; border-color:#5dc0bb; }
 .catalog-link:focus-visible { outline:2px solid #b7e6e0; outline-offset:5px; }
 @media(max-width:768px){.catalog-link{width:100%;padding:16px 20px;font-size:0.7rem}}
+
+/* Perfil clínico de Vitalife 360 Óptica. */
+.optometrist-profile { position: relative; z-index: 1; max-width: 1160px; margin: 110px auto 0; display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 6vw, 85px); align-items: start; text-align: left; }
+.optometrist-portrait { margin: 0; position: relative; overflow: hidden; }
+.optometrist-portrait > img { display: block; width: 100%; height: auto; }
+.optometrist-portrait::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, #000c); pointer-events: none; }
+.optometrist-portrait figcaption { position: absolute; z-index: 1; bottom: 28px; left: 28px; display: flex; gap: 18px; align-items: center; }
+.optometrist-portrait figcaption strong { color: var(--brand-turquoise); font-size: 3.5rem; font-weight: 500; letter-spacing: -2px; }
+.optometrist-portrait figcaption span { color: #fff; line-height: 1.5; font-size: .85rem; }
+.optometrist-bio { padding-top: 12px; }
+.optometrist-bio > .specialty-eyebrow { color: var(--brand-turquoise); font-size: .7rem; letter-spacing: 2px; }
+.optometrist-bio h3 { font-size: clamp(2.6rem, 4.5vw, 4.7rem); font-weight: 400; line-height: 1.05; letter-spacing: -2px; margin: 24px 0 20px; }
+.optometrist-bio h3 span { color: var(--brand-turquoise); }
+.optometrist-bio > p { color: #bbb; line-height: 1.8; font-size: .98rem; }
+.optometrist-bio .optometrist-role { color: #b4e5df; line-height: 1.6; margin-bottom: 24px; }
+.optometrist-career { margin: 32px 0; }
+.optometrist-career > div { border-top: 1px solid #5dc0bb33; padding: 18px 0; }
+.optometrist-career dt { color: var(--brand-turquoise); font-size: .68rem; text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 8px; }
+.optometrist-career dd { margin: 0; font-size: 1.1rem; line-height: 1.5; }
+.optometrist-career dd span { display: block; color: #999; font-size: .85rem; margin-top: 4px; }
+.optometrist-detail { display: grid; grid-template-columns: 115px 1fr; gap: 24px; align-items: center; }
+.optometrist-detail img { width: 115px; height: 155px; object-fit: cover; object-position: 50% 56%; }
+.optometrist-detail p { font-size: 1.2rem; line-height: 1.5; margin: 0; }
+.optometrist-detail p span { color: var(--brand-turquoise); }
+@media (max-width: 768px) {
+    .optometrist-profile { grid-template-columns: minmax(0, 1fr); gap: 30px; margin-top: 70px; }
+    .optometrist-portrait { width: 100%; max-width: 480px; margin: auto; }
+    .optometrist-bio { padding: 0; }
+    .optometrist-bio h3 { font-size: clamp(2.7rem, 11vw, 4rem); }
+    .optometrist-portrait figcaption { left: 22px; bottom: 20px; }
+    .optometrist-detail { grid-template-columns: 100px minmax(0, 1fr); gap: 20px; }
+    .optometrist-detail img { width: 100px; height: 140px; }
+    .optometrist-detail p { font-size: 1.05rem; }
+}
+.optometrist-bio { background: radial-gradient(ellipse at center, #000e 30%, #0009 65%, transparent 100%); }
