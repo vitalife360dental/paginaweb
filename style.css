@@ -2194,3 +2194,10 @@ body {
 /* El contenido de cada especialidad mantiene su propio recorrido. */
 [data-specialty-content][hidden], [data-dental-navigation][hidden] { display: none !important; }
 #optometra { scroll-margin-top: 175px; }
+
+/* Solo aparece si el navegador detiene o bloquea el video de bienvenida. */
+.hero-video-play[hidden] { display: none !important; }
+.hero-video-play { position: absolute; left: 50%; top: 72%; transform: translate(-50%, -50%); pointer-events: auto; min-height: 48px; padding: 14px 22px; border: 1px solid #b3e1da99; border-radius: 50px; background: #071a19ed; color: #d1efea; font: inherit; font-size: .8rem; white-space: nowrap; cursor: pointer; }
+.hero-video-play span { margin-left: 12px; font-size: .7rem; }
+.hero-video-play:focus-visible { outline: 2px solid #b3e1da; outline-offset: 4px; }
+@media (max-width: 768px) { .hero-video-play { top: 50%; min-height: 44px; padding: 12px 18px; font-size: .75rem; } }

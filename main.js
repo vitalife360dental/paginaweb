@@ -21,41 +21,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const t = Math.min(Math.max((value - start) / (end - start), 0), 1);
         return t * t * (3 - 2 * t);
     };
-    // La portada se repite a velocidad suave; se pausa fuera de pantalla o con movimiento reducido.
-    if (toothVideo && reducedMotion) {
-        toothVideo.autoplay = false;
-        toothVideo.pause();
-    }
-    // Solicitar reproducción inline y silenciosa; Safari puede exigir un gesto con ahorro de batería.
-    let heroPlayPending = false;
-    function startHeroVideo() {
-        if (!toothVideo || reducedMotion || document.hidden || !toothVideo.paused) return;
-        const rect = heroSection?.getBoundingClientRect();
-        if (rect && (rect.bottom <= 0 || rect.top >= innerHeight)) return;
-        if (heroPlayPending) return;
-        toothVideo.muted = true;
-        toothVideo.defaultMuted = true;
-        toothVideo.playsInline = true;
-        toothVideo.controls = false;
-        heroPlayPending = true;
-        toothVideo.play().catch(() => {
-            // Mantener el póster; el próximo toque vuelve a solicitar reproducción.
-        }).finally(() => { heroPlayPending = false; });
-    }
-    if (toothVideo && !reducedMotion) {
-        toothVideo.muted = true;
-        toothVideo.defaultMuted = true;
-        toothVideo.playsInline = true;
-        toothVideo.controls = false;
-        toothVideo.setAttribute('webkit-playsinline', '');
-        toothVideo.addEventListener('loadeddata', startHeroVideo);
-        toothVideo.addEventListener('canplay', startHeroVideo);
-        window.addEventListener('pageshow', startHeroVideo);
-        ['touchend', 'pointerup', 'keydown'].forEach(eventName => {
-            document.addEventListener(eventName, startHeroVideo, { passive: true, capture: true });
-        });
-        startHeroVideo();
-    }
+    const startHeroVideo = initializeHeroVideo(
+        toothVideo, heroSection, document.querySelector('.hero-video-play'), reducedMotion
+    );
     const glowBg = document.querySelector('.glow-bg');
     const secondVideoWrapper = document.querySelector('.second-video-wrapper');
     const thirdVideoWrapper = document.querySelector('.third-video-wrapper');
