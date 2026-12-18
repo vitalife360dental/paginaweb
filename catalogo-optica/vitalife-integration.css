@@ -82,3 +82,7 @@ main { padding-top: 30px; }
 .card[data-id="OP-012"], .card[data-id="OP-014"], .card[data-id="OP-020"] { --photo-visible: 32%; }
 .card[data-id="OP-016"], .card[data-id="OP-019"] { --photo-visible: 33%; }
 .card[data-id="OP-018"] { --photo-visible: 26%; }
+
+/* Nuevas fichas: mismo fondo aprobado y recorte exclusivo del armazón. */
+.card[data-id="OP-022"] { --photo-visible: 33%; }
+.card[data-id="OP-023"] { --photo-visible: 32%; }

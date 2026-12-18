@@ -316,5 +316,36 @@
     "curiosity": "Su frente ovalado combina líneas suaves con un contraste discreto en las varillas.",
     "tone": "",
     "stroke": "#202b28"
+  },
+  {
+    "id": "OP-022",
+    "name": "Lacoste azul marino",
+    "brand": "Lacoste",
+    "image": "assets/lacoste-azul-marino-hombre-marca.jpg",
+    "category": "Hombre",
+    "shape": "Rectangular",
+    "color": "Azul marino",
+    "material": "Por confirmar",
+    "size": "Por confirmar",
+    "desc": "Un armazón para hombre en azul marino, con líneas rectangulares y detalles de color en las varillas.",
+    "curiosity": "Las líneas de color en las varillas destacan sobre el acabado azul marino del armazón.",
+    "tone": "",
+    "stroke": "#20354c"
+  },
+  {
+    "id": "OP-023",
+    "name": "Tommy azul transparente",
+    "brand": "Tommy Hilfiger",
+    "image": "assets/tommy-azul-transparente-mujer-marca.jpg",
+    "secondImage": "assets/tommy-azul-transparente-hombre-marca.jpg",
+    "category": "Unisex",
+    "shape": "Rectangular",
+    "color": "Azul transparente",
+    "material": "Por confirmar",
+    "size": "Por confirmar",
+    "desc": "Un armazón unisex de forma rectangular, con frente azul transparente y varillas oscuras.",
+    "curiosity": "El acabado azul transparente deja pasar la luz y aporta profundidad visual al frente.",
+    "tone": "",
+    "stroke": "#244b70"
   }
 ]
